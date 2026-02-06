@@ -30,6 +30,12 @@
     "plugins": [
       "expo-secure-store",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "76427439-dea2-49b8-9981-871d54d0029d"
+      }
+    },
+    "owner": "polyt"
   }
 }
