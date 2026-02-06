@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "testexpo",
-    "slug": "testexpo",
+    "name": "game",
+    "slug": "game",
     "version": "1.0.0",
-    "scheme": "testexpo",
+    "scheme": "game",
     "orientation": "portrait",
     "jsEngine": "jsc",
     "userInterfaceStyle": "automatic",
@@ -17,7 +17,7 @@
     },
 
     "android": {
-      "package": "com.testexpo.app",
+      "package": "com.game.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
