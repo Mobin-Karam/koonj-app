@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "mobile-game",
-    "slug": "game",
+    "name": "mobile-game (Preview)",
+    "slug": "game-preview",
     "version": "1.0.0",
-    "scheme": "nextera",
+    "scheme": "nextera-preview",
     "orientation": "portrait",
     "jsEngine": "jsc",
     "icon": "./assets/icon.png",
@@ -14,7 +14,7 @@
       "backgroundColor": "#ffffff"
     },
     "android": {
-      "package": "com.adventure.game",
+      "package": "com.adventure.game.preview",
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -22,16 +22,16 @@
       }
     },
     "ios": {
+      "bundleIdentifier": "com.adventure.game.preview",
       "supportsTablet": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [
-      "expo-secure-store",
-      "expo-font"
-    ],
+    "plugins": ["expo-secure-store", "expo-font"],
     "extra": {
+      "env": "preview",
+      "apiUrl": "https://nexteragame.liara.run",
       "eas": {
         "projectId": "1363d55b-4a51-44ac-8fb7-5828fef6f427"
       }
