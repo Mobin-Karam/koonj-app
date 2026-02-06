@@ -9,6 +9,7 @@ import { useAuth } from "../context/AuthContext";
 import { useI18n } from "../context/LanguageContext";
 import type { AuthStackParamList } from "../navigation/types";
 import { useAppTheme } from "../ui/theme";
+import { Background } from "@react-navigation/elements";
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Login">;
 
@@ -90,7 +91,7 @@ export function LoginScreen({ navigation }: Props) {
 
 const styles = StyleSheet.create({
   header: { marginBottom: 16, gap: 6 },
-  title: { fontSize: 24, fontWeight: "900" },
+  title: { fontSize: 24, fontWeight: "900"},
   subtitle: { fontWeight: "600" },
   error: { marginVertical: 10, fontWeight: "700" },
   linksRow: { marginBottom: 12, flexDirection: "row", flexWrap: "wrap", gap: 10 },
