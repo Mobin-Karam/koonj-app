@@ -78,7 +78,7 @@ export function MessagesScreen({ navigation }: Props) {
     if (!auth.token) return;
 
     const socket = connectDmSocket(auth.token);
-    console.log(socket)
+
     const onCreated = (payload: any) => {
       if (!payload?.conversationId) return;
       const conversationId = String(payload.conversationId);
