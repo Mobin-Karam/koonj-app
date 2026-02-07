@@ -9,7 +9,7 @@ function readPublicEnv(key: string): string | undefined {
 }
 
 export const env = {
-  apiBaseUrl: readPublicEnv("EXPO_PUBLIC_API_BASE_URL") ?? "http://localhost:4000/api/v1",
-  socketBaseUrl: readPublicEnv("EXPO_PUBLIC_SOCKET_BASE_URL") ?? "http://localhost:4000"
+  apiBaseUrl: readPublicEnv("EXPO_PUBLIC_API_URL") ?? "http://localhost:4000/api/v1",
+  socketBaseUrl: readPublicEnv("EXPO_PUBLIC_SOCKET_URL") ?? "http://localhost:4000"
 };
 

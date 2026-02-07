@@ -41,7 +41,10 @@
     "extra": {
       "eas": {
         "projectId": "1363d55b-4a51-44ac-8fb7-5828fef6f427"
-      }
-    }
+      },
+      "apiBaseUrl": "process.env.EXPO_PUBLIC_API_URL"
+    },
+
+    "owner": "polyt"
   }
 }

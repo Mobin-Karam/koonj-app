@@ -8,14 +8,16 @@
       "node": "20.20.0",
       "android": {
         "buildType": "apk"
-      }
+      },
+      "environment": "preview"
     },
     "production": {
       "node": "20.20.0",
       "android": {
-        "buildType": "apk"
+        "buildType": "app-bundle"
       },
-      "autoIncrement": true
+      "autoIncrement": true,
+      "environment": "production"
     }
   },
   "submit": {
