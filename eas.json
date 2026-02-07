@@ -1,44 +1,25 @@
+
 {
   "cli": {
     "version": ">= 5.0.0",
     "appVersionSource": "remote"
   },
   "build": {
-    "development": {
-      "developmentClient": true,
-      "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      },
-      "environment": "development"
-    },
     "preview": {
-      "distribution": "internal",
+      "node": "20.20.0",
       "android": {
         "buildType": "apk"
-      },
-      "environment": "preview"
+      }
     },
     "production": {
-      "distribution": "internal",
-      "autoIncrement": true,
+      "node": "20.20.0",
       "android": {
         "buildType": "apk"
       },
-      "environment": "production"
+      "autoIncrement": true
     }
   },
   "submit": {
-    "development": {
-      "android": {
-        "track": "internal"
-      }
-    },
-    "preview": {
-      "android": {
-        "track": "internal"
-      }
-    },
     "production": {
       "android": {
         "track": "internal"
