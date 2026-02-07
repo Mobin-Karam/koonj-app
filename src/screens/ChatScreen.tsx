@@ -42,7 +42,7 @@ export function ChatScreen({ navigation, route }: Props) {
   const load = useCallback(
     () =>
       run(async () => {
-        const data = await listMessages(conversationId, { page: 1, limit: 60 });
+        const data = await listMessages(conversationId, { page: 1, limit: 50 });
         return { items: data.items };
       }),
     [run, conversationId]
@@ -60,6 +60,7 @@ export function ChatScreen({ navigation, route }: Props) {
     if (!auth.token) return;
 
     const socket = connectDmSocket(auth.token);
+
     const onCreated = (payload: any) => {
       if (!payload || payload.conversationId !== conversationId) return;
       const incoming: DmMessage = {
@@ -67,10 +68,9 @@ export function ChatScreen({ navigation, route }: Props) {
         conversationId: String(payload.conversationId),
         sender: payload.sender?.id ? { id: String(payload.sender.id) } : null,
         recipient: payload.recipient?.id ? { id: String(payload.recipient.id) } : null,
-        body: String(payload.body ?? ""),
+        body: String(payload.body ?? "Start Chat..."),
         createdAt: String(payload.createdAt ?? new Date().toISOString())
       };
-
       setValue((prev) => {
         const list = prev?.items ?? [];
         return { items: uniqById([...list, incoming]) };
@@ -93,12 +93,13 @@ export function ChatScreen({ navigation, route }: Props) {
     );
   }
 
+
   if (loading && !value) return <LoadingView label="Loading chat..." />;
   if (error && !value) return <ErrorView message={error} onRetry={load} />;
 
   return (
     <Screen style={styles.screen}>
-      <FlatList
+      <FlatList 
         ref={listRef}
         data={messages}
         keyExtractor={(m) => m.id}

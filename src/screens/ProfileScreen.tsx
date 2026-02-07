@@ -246,7 +246,7 @@ export function ProfileScreen({ navigation }: Props) {
             {auth.user.role === "admin" ? (
               <Button label={i18n.t("profile.adminPanel")} variant="secondary" onPress={() => navigation.navigate("AdminHome")} />
             ) : null}
-            <Button label={i18n.t("profile.logout")} variant="danger" onPress={() => {auth.signOut();console.log('pressSignOut');}} />
+            <Button label={i18n.t("profile.logout")} variant="danger" onPress={() => {auth.signOut()}} />
           </View>
         </ScrollView>
       </Screen>
