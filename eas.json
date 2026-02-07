@@ -1,4 +1,3 @@
-
 {
   "cli": {
     "version": ">= 5.0.0",
@@ -16,7 +15,11 @@
       "android": {
         "buildType": "apk"
       },
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://nexteragame.liara.run/api/v1",
+        "EXPO_PUBLIC_SOCKET_URL": "https://nexteragame.liara.run"
+      }
     }
   },
   "submit": {
