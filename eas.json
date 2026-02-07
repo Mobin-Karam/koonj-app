@@ -4,23 +4,41 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "environment": "development"
+    },
     "preview": {
-      "node": "20.20.0",
+      "distribution": "internal",
       "android": {
         "buildType": "apk"
       },
       "environment": "preview"
     },
     "production": {
-      "node": "20.20.0",
-      "android": {
-        "buildType": "app-bundle"
-      },
+      "distribution": "internal",
       "autoIncrement": true,
+      "android": {
+        "buildType": "apk"
+      },
       "environment": "production"
     }
   },
   "submit": {
+    "development": {
+      "android": {
+        "track": "internal"
+      }
+    },
+    "preview": {
+      "android": {
+        "track": "internal"
+      }
+    },
     "production": {
       "android": {
         "track": "internal"
