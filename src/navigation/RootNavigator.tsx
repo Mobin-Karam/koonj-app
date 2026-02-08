@@ -4,7 +4,7 @@ import {
   createNavigationContainerRef,
   DarkTheme,
   DefaultTheme,
-  NavigationContainer
+  NavigationContainer,
 } from "@react-navigation/native";
 import * as Linking from "expo-linking";
 
@@ -18,6 +18,10 @@ import { darkPalette, lightPalette } from "../ui/palette";
 import { AppTabs } from "./AppTabs";
 import { AuthNavigator } from "./AuthNavigator";
 import { IntroNavigator } from "./IntroNavigator";
+import { HeaderButtonsProvider } from "react-navigation-header-buttons/HeaderButtonsProvider";
+import { LeftDrawer } from "../components/Drawer/LeftDrawer";
+
+const stackType = "native";
 
 type RootStackParamList = {
   IntroFlow: undefined;
@@ -57,7 +61,9 @@ export function RootNavigator() {
   useEffect(() => {
     if (!navRef.isReady()) return;
     const root = navRef.getRootState();
-    const currentRoot = root.routes[root.index]?.name as keyof RootStackParamList | undefined;
+    const currentRoot = root.routes[root.index]?.name as
+      | keyof RootStackParamList
+      | undefined;
     if (currentRoot && currentRoot !== targetFlow) {
       navRef.resetRoot({ index: 0, routes: [{ name: targetFlow }] });
     }
@@ -70,16 +76,17 @@ export function RootNavigator() {
         screens: {
           AuthFlow: {
             screens: {
-              ResetPassword: "reset-password"
-            }
-          }
-        }
-      }
+              ResetPassword: "reset-password",
+            },
+          },
+        },
+      },
     }),
-    []
+    [],
   );
 
-  if (i18n.loading || intro.loading || auth.initializing) return <LoadingView label="Starting..." />;
+  if (i18n.loading || intro.loading || auth.initializing)
+    return <LoadingView label="Starting..." />;
 
   const palette = theme.isDark ? darkPalette : lightPalette;
   const navTheme = {
@@ -91,8 +98,8 @@ export function RootNavigator() {
       card: palette.surface,
       text: palette.text,
       border: palette.border,
-      notification: palette.primary
-    }
+      notification: palette.primary,
+    },
   };
 
   return (
@@ -101,12 +108,17 @@ export function RootNavigator() {
       // React Navigation typing is strict; expo-linking config is valid at runtime.
       linking={linking as any}
       theme={navTheme as any}
-    >
-      <Stack.Navigator initialRouteName={targetFlow} screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="IntroFlow" component={IntroNavigator} />
-        <Stack.Screen name="AuthFlow" component={AuthNavigator} />
-        <Stack.Screen name="AppFlow" component={AppTabs} />
-      </Stack.Navigator>
+      >
+      <HeaderButtonsProvider stackType={stackType}>
+        <Stack.Navigator
+          initialRouteName={targetFlow}
+          screenOptions={{ headerShown: false }}
+        >
+          <Stack.Screen name="IntroFlow" component={IntroNavigator} />
+          <Stack.Screen name="AuthFlow" component={AuthNavigator} />
+          <Stack.Screen name="AppFlow" component={AppTabs} />
+        </Stack.Navigator>
+      </HeaderButtonsProvider>
     </NavigationContainer>
   );
 }

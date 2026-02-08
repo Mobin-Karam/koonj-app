@@ -91,7 +91,7 @@ export function CommunityFeedScreen({ navigation }: Props) {
   if (error && !value) return <ErrorView message={error} onRetry={load} />;
 
   return (
-    <Screen showProfileButton>
+    <Screen>
       <FlatList
         data={list}
         keyExtractor={(item) => item.id}

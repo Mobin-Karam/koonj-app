@@ -14,6 +14,7 @@ import { RootNavigator } from "./src/navigation/RootNavigator";
 
 enableScreens();
 
+
 function AppShell() {
   const theme = useThemeMode();
   return (
@@ -21,7 +22,7 @@ function AppShell() {
       <SafeAreaProvider>
         <StatusBar style={theme.isDark ? "light" : "dark"} />
         <AppErrorBoundary>
-          <RootNavigator />
+            <RootNavigator />
         </AppErrorBoundary>
       </SafeAreaProvider>
     </GestureHandlerRootView>

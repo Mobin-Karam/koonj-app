@@ -57,6 +57,7 @@ export type PublicUser = {
 };
 
 export type HubCategory = {
+  _id: any;
   id: string;
   name: string;
   slug: string;
