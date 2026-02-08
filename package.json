@@ -1,7 +1,22 @@
 {
-  "name": "testexpo",
+  "name": "koonj",
+  "description": "Koonj mobile app built with Expo/React Native for games, community, messaging, and notifications.",
   "main": "index.js",
   "version": "1.0.0",
+  "license": "MIT",
+  "homepage": "https://koonj.ir",
+  "keywords": [
+    "expo",
+    "react-native",
+    "mobile",
+    "game",
+    "community",
+    "socket.io",
+    "notifications",
+    "dm",
+    "leaderboard",
+    "typescript"
+  ],
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
