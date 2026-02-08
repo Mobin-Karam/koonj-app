@@ -6,7 +6,14 @@ import { PanGestureHandler, State } from "react-native-gesture-handler";
 import { useI18n } from "../context/LanguageContext";
 import type { AppTabsParamList } from "../navigation/types";
 
-const TAB_ORDER: (keyof AppTabsParamList)[] = ["HubTab", "GamesTab", "CommunityTab", "SettingsTab", "ProfileTab"];
+const TAB_ORDER: (keyof AppTabsParamList)[] = [
+  "HubTab",
+  "GamesTab",
+  "CommunityTab",
+  "SettingsTab",
+  "NotificationsTab",
+  "ProfileTab"
+];
 
 export function TabSwipeContainer({
   current,

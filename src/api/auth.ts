@@ -11,6 +11,21 @@ export async function login(params: { identifier: string; password: string }) {
   return res.data;
 }
 
+export async function loginWithGoogle(params: { idToken: string }) {
+  const res = await api.post<{ token: string; user: User }>("/auth/login/google", params);
+  return res.data;
+}
+
+export async function requestOtp(params: { phone: string }) {
+  const res = await api.post<{ ok: true; expiresInSeconds: number }>("/auth/otp/request", params);
+  return res.data;
+}
+
+export async function verifyOtp(params: { phone: string; code: string; email?: string; username?: string }) {
+  const res = await api.post<{ token: string; user: User }>("/auth/otp/verify", params);
+  return res.data;
+}
+
 export async function profile() {
   const res = await api.get<{ user: User }>("/auth/profile");
   return res.data.user;

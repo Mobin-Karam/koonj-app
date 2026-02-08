@@ -43,12 +43,18 @@ export function CommunityFeedScreen({ navigation }: Props) {
 
   useLayoutEffect(() => {
     navigation.setOptions({
-      headerRight: () =>
-        auth.isAuthenticated && auth.user?.role === "admin" ? (
-          <Pressable onPress={() => navigation.navigate("CreatePost")} style={styles.headerBtn}>
-            <Text style={styles.headerBtnText}>New</Text>
+      headerRight: () => (
+        <View style={styles.headerActions}>
+          <Pressable onPress={() => navigation.navigate("Messages")} style={styles.iconBtn}>
+            <Text style={styles.headerBtnText}>💬</Text>
           </Pressable>
-        ) : null
+          {auth.isAuthenticated && auth.user?.role === "admin" ? (
+            <Pressable onPress={() => navigation.navigate("CreatePost")} style={styles.headerBtn}>
+              <Text style={styles.headerBtnText}>New</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      )
     });
   }, [navigation, auth.isAuthenticated, auth.user?.role]);
 
@@ -85,7 +91,7 @@ export function CommunityFeedScreen({ navigation }: Props) {
   if (error && !value) return <ErrorView message={error} onRetry={load} />;
 
   return (
-    <Screen>
+    <Screen showProfileButton>
       <FlatList
         data={list}
         keyExtractor={(item) => item.id}
@@ -121,6 +127,13 @@ export function CommunityFeedScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
+  headerActions: { flexDirection: "row", gap: 8, alignItems: "center" },
+  iconBtn: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 10,
+    backgroundColor: "#EEF2FF"
+  },
   headerBtn: {
     paddingHorizontal: 10,
     paddingVertical: 6,

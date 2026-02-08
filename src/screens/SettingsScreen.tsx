@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { StyleSheet, Switch, Text, View } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 import { updateSettings } from "../api/user";
 import { Button } from "../components/Button";
@@ -7,6 +9,7 @@ import { Screen } from "../components/Screen";
 import { TabSwipeContainer } from "../components/TabSwipeContainer";
 import { useAuth } from "../context/AuthContext";
 import { useI18n } from "../context/LanguageContext";
+import type { SettingsStackParamList } from "../navigation/types";
 import { ThemeMode, useThemeMode } from "../context/ThemeContext";
 import type { UserSettings } from "../types/api";
 import { useAppTheme } from "../ui/theme";
@@ -16,6 +19,7 @@ export function SettingsScreen() {
   const i18n = useI18n();
   const theme = useThemeMode();
   const { colors } = useAppTheme();
+  const navigation = useNavigation<NativeStackNavigationProp<SettingsStackParamList>>();
 
   const initial = useMemo<UserSettings>(
     () =>
@@ -112,6 +116,13 @@ export function SettingsScreen() {
         </View>
         <Switch value={allowMessages} onValueChange={setAllowMessages} />
       </View>
+
+      <Button
+        label={i18n.t("settings.wallet")}
+        variant="secondary"
+        onPress={() => navigation.navigate("Wallet")}
+        style={{ marginVertical: 8 }}
+      />
 
       {!auth.isAuthenticated ? (
         <View style={[styles.notice, { backgroundColor: colors.warningSoft, borderColor: colors.warningBorder }]}>

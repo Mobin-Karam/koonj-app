@@ -67,6 +67,16 @@ export function GamesListScreen({ navigation, route }: Props) {
 
   const games = useMemo(() => gamesValue?.items ?? [], [gamesValue]);
 
+  const gamesGroupedByHub = useMemo(() => {
+    const grouped: Record<string, { hub: HubCategory | null; games: Game[] }> = {};
+    games.forEach((g) => {
+      const hubId = (g as any).category?.id ?? g.category?._id ?? "uncategorized";
+      if (!grouped[hubId]) grouped[hubId] = { hub: g.category ?? null, games: [] };
+      grouped[hubId].games.push(g);
+    });
+    return Object.values(grouped);
+  }, [games]);
+
   const filteredHubs = useMemo(() => {
     const q = hubQuery.trim().toLowerCase();
     if (!q) return hubs;
@@ -82,7 +92,7 @@ export function GamesListScreen({ navigation, route }: Props) {
 
   return (
     <TabSwipeContainer current="GamesTab">
-      <Screen>
+      <Screen showProfileButton>
       <View style={[styles.hubsCard, { borderColor: colors.border, backgroundColor: colors.surface }]}>
         <Text style={[styles.hubsTitle, { color: colors.text }]}>{i18n.t("games.chooseHub")}</Text>
         <View style={[styles.searchBox, { borderColor: colors.border, backgroundColor: colors.surface2 }, rtlRowStyle()]}>
@@ -161,29 +171,37 @@ export function GamesListScreen({ navigation, route }: Props) {
       </View>
 
       <FlatList
-        data={games}
-        keyExtractor={(item) => item.id}
+        data={gamesGroupedByHub}
+        keyExtractor={(item, idx) => `${item.hub?.id ?? "uncat"}-${idx}`}
         contentContainerStyle={styles.list}
         onRefresh={async () => {
           await Promise.all([loadHubs(), loadGames()]);
         }}
         refreshing={gamesLoading || hubsLoading}
         renderItem={({ item }) => (
-          <Pressable
-            onPress={() => navigation.navigate("GameDetails", { gameId: item.id })}
-            style={({ pressed }) => [
-              styles.card,
-              { borderColor: colors.border, backgroundColor: colors.surface },
-              pressed ? styles.pressed : null
-            ]}
-          >
-            <Text style={[styles.title, { color: colors.text }]}>{item.title}</Text>
-            {item.description ? <Text style={[styles.desc, { color: colors.textMuted }]}>{item.description}</Text> : null}
-            <View style={styles.metaRow}>
-              <Text style={[styles.meta, { color: colors.textMuted }]}>{item.category?.name ?? "Uncategorized"}</Text>
-              <Text style={[styles.meta, { color: colors.textMuted }]}>{(item.maps?.length ?? 0) + " maps"}</Text>
-            </View>
-          </Pressable>
+          <View style={[styles.hubSection, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+            <Text style={[styles.hubHeader, { color: colors.text }]}>
+              {item.hub?.name ?? i18n.t("games.all")}
+            </Text>
+            {item.games.map((game) => (
+              <Pressable
+                key={game.id}
+                onPress={() => navigation.navigate("GameDetails", { gameId: game.id })}
+                style={({ pressed }) => [
+                  styles.card,
+                  { borderColor: colors.border, backgroundColor: colors.surface2 },
+                  pressed ? styles.pressed : null
+                ]}
+              >
+                <Text style={[styles.title, { color: colors.text }]}>{game.title}</Text>
+                {game.description ? <Text style={[styles.desc, { color: colors.textMuted }]}>{game.description}</Text> : null}
+                <View style={styles.metaRow}>
+                  <Text style={[styles.meta, { color: colors.textMuted }]}>{game.category?.name ?? "Uncategorized"}</Text>
+                  <Text style={[styles.meta, { color: colors.textMuted }]}>{(game.maps?.length ?? 0) + " maps"}</Text>
+                </View>
+              </Pressable>
+            ))}
+          </View>
         )}
         ListEmptyComponent={
           <View style={styles.empty}>
@@ -200,6 +218,14 @@ export function GamesListScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
+  hubSection: {
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 16,
+    padding: 12,
+    gap: 8
+  },
+  hubHeader: { fontSize: 16, fontWeight: "900" },
   hubsCard: {
     borderWidth: 1,
     borderColor: "#E2E8F0",

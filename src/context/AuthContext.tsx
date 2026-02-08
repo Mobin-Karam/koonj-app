@@ -14,6 +14,9 @@ type AuthContextValue = {
   lastError: ApiError | null;
   signIn: (params: { identifier: string; password: string }) => Promise<void>;
   signUp: (params: { email: string; username: string; password: string }) => Promise<void>;
+  signInWithGoogle: (params: { idToken: string }) => Promise<void>;
+  requestOtp: (phone: string) => Promise<{ expiresInSeconds: number }>;
+  verifyOtp: (params: { phone: string; code: string; email?: string; username?: string }) => Promise<void>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   setUser: (user: User | null) => void;
@@ -75,6 +78,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(user);
   }, []);
 
+  const signInWithGoogle = useCallback(async (params: { idToken: string }) => {
+    setLastError(null);
+    const { token, user } = await authApi.loginWithGoogle(params);
+    await setToken(token);
+    setAuthToken(token);
+    setTokenState(token);
+    setUser(user);
+  }, []);
+
+  const requestOtp = useCallback(async (phone: string) => {
+    setLastError(null);
+    const { expiresInSeconds } = await authApi.requestOtp({ phone });
+    return { expiresInSeconds };
+  }, []);
+
+  const verifyOtp = useCallback(async (params: { phone: string; code: string; email?: string; username?: string }) => {
+    setLastError(null);
+    const { token, user } = await authApi.verifyOtp(params);
+    await setToken(token);
+    setAuthToken(token);
+    setTokenState(token);
+    setUser(user);
+  }, []);
+
   const signOut = useCallback(async () => {
     setLastError(null);
     await clearToken();
@@ -99,11 +126,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       lastError,
       signIn,
       signUp,
+      signInWithGoogle,
+      requestOtp,
+      verifyOtp,
       signOut,
       refreshProfile,
       setUser
     }),
-    [initializing, tokenState, user, lastError, signIn, signUp, signOut, refreshProfile]
+    [initializing, tokenState, user, lastError, signIn, signUp, signInWithGoogle, requestOtp, verifyOtp, signOut, refreshProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -114,4 +144,3 @@ export function useAuth() {
   if (!ctx) throw new Error("useAuth must be used within AuthProvider");
   return ctx;
 }
-

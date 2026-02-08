@@ -11,7 +11,7 @@ export function HubNavigator() {
   const i18n = useI18n();
   return (
     <Stack.Navigator>
-      <Stack.Screen name="HubHome" component={HubScreen} options={{ title: i18n.t("tabs.hub") }} />
+      <Stack.Screen name="HubHome" component={HubScreen} options={{ title: i18n.t("tabs.hub") }}  />
     </Stack.Navigator>
   );
 }

@@ -1,12 +1,6 @@
-// function readPublicEnv(key: string): string {
-//   const value = process.env[key];
-//   if (!value) {
-//     throw new Error(`Missing environment variable: ${key}`);
-//   }
-//   return value;
-// }
-
 export const env = {
-  apiBaseUrl: "https://nexteragame.liara.run/api/v1",
-  socketBaseUrl: "https://nexteragame.liara.run",
+  // Prefer Expo public env (see EAS profiles) with safe fallbacks.
+  apiBaseUrl: process.env.EXPO_PUBLIC_API_URL ?? "https://nexteragame.liara.run/api/v1",
+  socketBaseUrl: process.env.EXPO_PUBLIC_SOCKET_URL ?? "https://nexteragame.liara.run",
+  googleClientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID
 };

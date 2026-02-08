@@ -8,6 +8,7 @@ export type AuthStackParamList = {
   ForgotPassword: undefined;
   ForgotUsername: undefined;
   ResetPassword: { token?: string } | undefined;
+  OtpLogin: undefined;
 };
 
 export type HubStackParamList = {
@@ -31,6 +32,7 @@ export type CommunityStackParamList = {
 
 export type SettingsStackParamList = {
   SettingsHome: undefined;
+  Wallet: undefined;
 };
 
 export type ProfileStackParamList = {
@@ -51,4 +53,5 @@ export type AppTabsParamList = {
   CommunityTab: undefined;
   SettingsTab: undefined;
   ProfileTab: undefined;
+  NotificationsTab: undefined;
 };

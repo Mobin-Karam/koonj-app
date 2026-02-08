@@ -52,29 +52,15 @@ export function ProfileScreen({ navigation }: Props) {
     void loadStats();
   }, [auth.isAuthenticated, loadStats]);
 
-  if (!auth.isAuthenticated || !auth.user) {
-    return (
-      <TabSwipeContainer current="ProfileTab">
-        <Screen>
-          <Text style={[styles.title, { color: colors.text }]}>
-            {i18n.t("profile.title")}
-          </Text>
-          <Text style={[styles.note, { color: colors.textMuted }]}>
-            {i18n.t("profile.loginToView")}
-          </Text>
-        </Screen>
-      </TabSwipeContainer>
-    );
-  }
-
-  const settings = auth.user.settings;
+  const user = auth.user;
+  const settings = user?.settings;
   const themeMode = settings?.theme ?? "system";
   const visibility = settings?.privacy?.profileVisibility ?? "public";
   const showOnline = settings?.privacy?.showOnlineStatus ?? true;
   const allowFriends = settings?.connection?.allowFriendRequests ?? true;
   const allowMessages = settings?.connection?.allowMessages ?? true;
 
-  const roleLabel = auth.user.role === "admin" ? "Admin" : "User";
+  const roleLabel = user?.role === "admin" ? "Admin" : "User";
 
   const statCards = useMemo(() => {
     const s = stats;
@@ -130,6 +116,21 @@ export function ProfileScreen({ navigation }: Props) {
       },
     ];
   }, [colors.primary, colors.success, colors.warning, stats]);
+
+  if (!auth.isAuthenticated || !auth.user) {
+    return (
+      <TabSwipeContainer current="ProfileTab">
+        <Screen>
+          <Text style={[styles.title, { color: colors.text }]}>
+            {i18n.t("profile.title")}
+          </Text>
+          <Text style={[styles.note, { color: colors.textMuted }]}>
+            {i18n.t("profile.loginToView")}
+          </Text>
+        </Screen>
+      </TabSwipeContainer>
+    );
+  }
 
   return (
     <TabSwipeContainer current="ProfileTab">

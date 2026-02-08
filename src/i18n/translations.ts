@@ -10,16 +10,19 @@ export const translations: Record<Lang, Record<string, any>> = {
       retry: "Retry",
       search: "Search",
       new: "New",
+      loadMore: "Load more",
       follow: "Follow",
       following: "Following",
       unfollow: "Unfollow"
     },
     tabs: {
       hub: "Hub",
+      home: "Home",
       games: "Games",
       community: "Community",
       settings: "Settings",
-      profile: "Profile"
+      profile: "Profile",
+      notifications: "Notifications"
     },
     intro: {
       subtitle: "Game Platform",
@@ -47,6 +50,8 @@ export const translations: Record<Lang, Record<string, any>> = {
         signingIn: "Signing in…",
         forgotPassword: "Forgot Password?",
         forgotUsername: "Forgot Username?",
+        useOtp: "Sign in with OTP",
+        continueWithGoogle: "Continue with Google",
         noAccount: "No account?",
         createOne: "Create one"
       },
@@ -90,6 +95,20 @@ export const translations: Record<Lang, Record<string, any>> = {
         saving: "Saving…",
         done: "Password updated. You can log in now.",
         backToLogin: "Back to Login"
+      },
+      otp: {
+        title: "Login with OTP",
+        subtitle: "Enter your phone number to get a voice code.",
+        subtitleVerify: "Enter the code you received. First-time users can add email/username.",
+        phoneLabel: "Phone number",
+        codeLabel: "OTP code",
+        emailOptional: "Email (optional for first login)",
+        usernameOptional: "Username (optional for first login)",
+        requestCode: "Request code",
+        requesting: "Requesting…",
+        verifyCode: "Verify & Login",
+        verifying: "Verifying…",
+        expiresIn: "Code expires in {{seconds}}s"
       }
     },
     settings: {
@@ -108,8 +127,28 @@ export const translations: Record<Lang, Record<string, any>> = {
       allowMessages: "Allow Messages",
       allowMessagesHint: "Players can message you",
       loginToSave: "Login to save settings to your profile.",
+      wallet: "Wallet & Coins",
       saveSettings: "Save Settings",
       saving: "Saving…"
+    },
+    wallet: {
+      title: "Wallet",
+      balance: "Balance",
+      refresh: "Refresh",
+      products: "Coin packs",
+      getPayload: "Get payload",
+      payload: "Payload",
+      purchaseToken: "Purchase token",
+      verifyPurchase: "Verify purchase",
+      verifying: "Verifying…",
+      spend: "Spend coins",
+      amount: "Amount",
+      itemId: "Item (optional)",
+      consumable: "Consumable",
+      nonConsumable: "Non-consumable",
+      spending: "Spending…",
+      transactions: "Transactions",
+      noTransactions: "No transactions yet."
     },
     hub: {
       categories: "Categories",
@@ -165,16 +204,19 @@ export const translations: Record<Lang, Record<string, any>> = {
       retry: "تلاش دوباره",
       search: "جستجو",
       new: "جدید",
+      loadMore: "موارد بیشتر",
       follow: "دنبال کردن",
       following: "دنبال می‌کنید",
       unfollow: "لغو دنبال"
     },
     tabs: {
       hub: "هاب",
+      home: "خانه",
       games: "بازی‌ها",
       community: "انجمن",
       settings: "تنظیمات",
-      profile: "پروفایل"
+      profile: "پروفایل",
+      notifications: "اعلان‌ها"
     },
     intro: {
       subtitle: "پلتفرم بازی",
@@ -202,6 +244,8 @@ export const translations: Record<Lang, Record<string, any>> = {
         signingIn: "در حال ورود…",
         forgotPassword: "فراموشی رمز؟",
         forgotUsername: "فراموشی نام کاربری؟",
+        useOtp: "ورود با کد تلفنی",
+        continueWithGoogle: "ادامه با گوگل",
         noAccount: "حساب ندارید؟",
         createOne: "ثبت‌نام"
       },
@@ -245,6 +289,20 @@ export const translations: Record<Lang, Record<string, any>> = {
         saving: "در حال ذخیره…",
         done: "رمز تغییر کرد. اکنون می‌توانید وارد شوید.",
         backToLogin: "بازگشت به ورود"
+      },
+      otp: {
+        title: "ورود با کد تلفنی",
+        subtitle: "شماره تلفن را وارد کنید تا کد صوتی دریافت کنید.",
+        subtitleVerify: "کد دریافتی را وارد کنید. برای اولین ورود ایمیل/نام کاربری را اضافه کنید.",
+        phoneLabel: "شماره تلفن",
+        codeLabel: "کد OTP",
+        emailOptional: "ایمیل (اختیاری)",
+        usernameOptional: "نام کاربری (اختیاری)",
+        requestCode: "درخواست کد",
+        requesting: "در حال ارسال…",
+        verifyCode: "تأیید و ورود",
+        verifying: "در حال تأیید…",
+        expiresIn: "کد تا {{seconds}} ثانیه معتبر است"
       }
     },
     settings: {
@@ -263,8 +321,28 @@ export const translations: Record<Lang, Record<string, any>> = {
       allowMessages: "پیام‌ها",
       allowMessagesHint: "بازیکنان بتوانند پیام بدهند",
       loginToSave: "برای ذخیره تنظیمات وارد شوید.",
+      wallet: "کیف پول و سکه",
       saveSettings: "ذخیره تنظیمات",
       saving: "در حال ذخیره…"
+    },
+    wallet: {
+      title: "کیف پول",
+      balance: "موجودی",
+      refresh: "بروزرسانی",
+      products: "بسته‌های سکه",
+      getPayload: "دریافت payload",
+      payload: "Payload",
+      purchaseToken: "توکن خرید",
+      verifyPurchase: "تأیید خرید",
+      verifying: "در حال تأیید…",
+      spend: "خرج کردن سکه",
+      amount: "مبلغ",
+      itemId: "آیتم (اختیاری)",
+      consumable: "مصرفی",
+      nonConsumable: "غیرمصرفی",
+      spending: "در حال خرج…",
+      transactions: "تراکنش‌ها",
+      noTransactions: "تراکنشی نیست."
     },
     hub: {
       categories: "دسته‌بندی‌ها",
@@ -332,4 +410,3 @@ export function t(lang: Lang, key: string, params?: Record<string, string | numb
     return v === undefined || v === null ? "" : String(v);
   });
 }
-

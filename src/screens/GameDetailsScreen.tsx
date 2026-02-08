@@ -1,5 +1,5 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import React, { useCallback, useEffect, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -12,12 +12,15 @@ import { useAsync } from "../hooks/useAsync";
 import type { GamesStackParamList } from "../navigation/types";
 import type { GameMap } from "../types/api";
 import { getGameProgress } from "../storage/progressStorage";
+import { useAppTheme } from "../ui/theme";
 
 type Props = NativeStackScreenProps<GamesStackParamList, "GameDetails">;
 
 export function GameDetailsScreen({ navigation, route }: Props) {
   const auth = useAuth();
   const { loading, error, value, run } = useAsync<any>();
+  const { colors } = useAppTheme();
+  const [countdown, setCountdown] = useState<number | null>(null);
 
   const load = useCallback(
     () =>
@@ -36,6 +39,21 @@ export function GameDetailsScreen({ navigation, route }: Props) {
   const game = value?.game;
   const maps: GameMap[] = useMemo(() => (game?.maps ?? []).slice().sort((a: any, b: any) => a.order - b.order), [game]);
 
+  useEffect(() => {
+    let interval: NodeJS.Timeout | null = null;
+    if (game?.startsAt) {
+      const update = () => {
+        const ms = new Date(game.startsAt).getTime() - Date.now();
+        setCountdown(ms > 0 ? Math.ceil(ms / 1000) : 0);
+      };
+      update();
+      interval = setInterval(update, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [game?.startsAt]);
+
   if (loading && !value) return <LoadingView label="Loading game..." />;
   if (error && !value) return <ErrorView message={error} onRetry={load} />;
 
@@ -49,6 +67,15 @@ export function GameDetailsScreen({ navigation, route }: Props) {
         <Text style={styles.meta}>{game.category?.name ?? "Uncategorized"}</Text>
         <Text style={styles.meta}>{maps.length + " maps"}</Text>
       </View>
+
+      {countdown !== null ? (
+        <View style={[styles.countdownCard, { borderColor: colors.primaryBorder, backgroundColor: colors.primarySoft }]}>
+          <Ionicons name="time-outline" size={18} color={colors.primary} />
+          <Text style={[styles.countdownText, { color: colors.primary }]}>
+            {countdown > 0 ? `Starts in ${countdown}s` : "Starting now"}
+          </Text>
+        </View>
+      ) : null}
 
       <View style={styles.xpInfoCard}>
         <Ionicons name="flash-outline" size={18} color="#B45309" />
@@ -102,6 +129,16 @@ const styles = StyleSheet.create({
   xpInfoText: { flex: 1, gap: 2 },
   xpInfoTitle: { fontWeight: "900", color: "#92400E" },
   xpInfoBody: { color: "#92400E", fontWeight: "700", lineHeight: 18 },
+  countdownCard: {
+    marginTop: 12,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 10,
+    flexDirection: "row",
+    gap: 8,
+    alignItems: "center"
+  },
+  countdownText: { fontWeight: "800" },
   sectionTitle: { marginTop: 16, marginBottom: 8, fontSize: 16, fontWeight: "900" },
   list: { gap: 12, paddingBottom: 24 },
   card: {

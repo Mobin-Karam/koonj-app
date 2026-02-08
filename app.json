@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "game",
-    "slug": "game",
+    "name": "koonj",
+    "slug": "koonj",
     "version": "1.0.0",
-    "scheme": "game",
+    "scheme": "koonj",
     "orientation": "portrait",
     "jsEngine": "hermes",
     "userInterfaceStyle": "automatic",
@@ -17,7 +17,7 @@
     },
 
     "android": {
-      "package": "com.game.app",
+      "package": "com.koonj.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -36,7 +36,7 @@
 
     "extra": {
       "eas": {
-        "projectId": "1363d55b-4a51-44ac-8fb7-5828fef6f427"
+        "projectId": "c9ed27bf-35e2-4c80-a208-f2d2f3c315b2"
       },
       "router": {}
     }

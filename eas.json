@@ -8,6 +8,11 @@
       "node": "20.20.0",
       "android": {
         "buildType": "apk"
+      },
+      "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://nexteragame.liara.run/api/v1",
+        "EXPO_PUBLIC_SOCKET_URL": "https://nexteragame.liara.run"
       }
     },
     "production": {
@@ -16,6 +21,18 @@
         "buildType": "apk"
       },
       "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://nexteragame.liara.run/api/v1",
+        "EXPO_PUBLIC_SOCKET_URL": "https://nexteragame.liara.run"
+      },
+      "channel": "production"
+    },
+    "dev": {
+      "node": "20.20.0",
+      "android": {
+        "buildType": "apk"
+      },
+      "channel": "dev",
       "env": {
         "EXPO_PUBLIC_API_URL": "https://nexteragame.liara.run/api/v1",
         "EXPO_PUBLIC_SOCKET_URL": "https://nexteragame.liara.run"

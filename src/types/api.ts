@@ -216,3 +216,23 @@ export type CommunityPoll = {
   createdAt?: string;
   updatedAt?: string;
 };
+
+export type CoinProduct = {
+  id: string;
+  coins: number;
+  title: string;
+  price: number;
+};
+
+export type CoinTransaction = {
+  id: string;
+  amount: number;
+  type: "purchase" | "spend" | "refund" | "grant";
+  productId?: string;
+  orderId?: string;
+  purchaseToken?: string;
+  description?: string;
+  meta?: any;
+  createdAt?: string;
+  updatedAt?: string;
+};
