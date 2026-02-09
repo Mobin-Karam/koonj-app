@@ -1,6 +1,7 @@
-import { ProfileNavigator } from "@/src/navigation/SubRootNavigation/OtherNavigator/ProfileNavigator";
-import { createDrawerNavigator } from "@react-navigation/drawer";
 import React from "react";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+import { ProfileScreen } from "@/src/screens/ProfileScreen";
+import { ProfileNavigator } from "@/src/navigation/ProfileNavigator";
 
 const Drawer = createDrawerNavigator();
 
