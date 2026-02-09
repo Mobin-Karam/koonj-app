@@ -1,11 +1,11 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React from "react";
 
-import { useI18n } from "../../context/LanguageContext";
-import { GameDetailsScreen } from "../../screens/Games/GameDetailsScreen";
-import { GameMapScreen } from "../../screens/Games/GameMapScreen";
-import { GamesListScreen } from "../../screens/Games/GamesListScreen";
-import type { GamesStackParamList } from "../types";
+import { useI18n } from "../../../context/LanguageContext";
+import { GameDetailsScreen } from "../../../screens/Games/GameDetailsScreen";
+import { GameMapScreen } from "../../../screens/Games/GameMapScreen";
+import { GamesListScreen } from "../../../screens/Games/GamesListScreen";
+import type { GamesStackParamList } from "../../types";
 
 const Stack = createNativeStackNavigator<GamesStackParamList>();
 
