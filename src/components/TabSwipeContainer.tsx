@@ -7,12 +7,11 @@ import { useI18n } from "../context/LanguageContext";
 import type { AppTabsParamList } from "../navigation/types";
 
 const TAB_ORDER: (keyof AppTabsParamList)[] = [
-  "HubTab",
-  "GamesTab",
+  "ExploreTab",
   "CommunityTab",
-  "SettingsTab",
+  "AddTab",
+  "GamesTab",
   "NotificationsTab",
-  "ProfileTab"
 ];
 
 export function TabSwipeContainer({
@@ -73,6 +72,7 @@ export function TabSwipeContainer({
   if (index < 0) return <View style={{ flex: 1 }}>{children}</View>;
 
   return (
+  
     <PanGestureHandler
       onHandlerStateChange={onStateChange}
       activeOffsetX={[-25, 25]}

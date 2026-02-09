@@ -13,16 +13,17 @@ export const translations: Record<Lang, Record<string, any>> = {
       loadMore: "Load more",
       follow: "Follow",
       following: "Following",
-      unfollow: "Unfollow"
+      unfollow: "Unfollow",
     },
     tabs: {
       hub: "Hub",
-      home: "Home",
-      games: "Games",
+      explore: "explore",
       community: "Community",
+      add: "Add",
       settings: "Settings",
+      games: "Games",
+      notifications: "Notifications",
       profile: "Profile",
-      notifications: "Notifications"
     },
     intro: {
       subtitle: "Game Platform",
@@ -30,15 +31,17 @@ export const translations: Record<Lang, Record<string, any>> = {
       getStarted: "Get Started",
       slides: {
         s1Title: "Welcome to Nextera",
-        s1Body: "Pick a category in the Hub, discover games, and play step-by-step maps.",
+        s1Body:
+          "Pick a category in the Hub, discover games, and play step-by-step maps.",
         s2Title: "Progress With Steps",
-        s2Body: "Each game includes maps and steps. Steps unlock as you complete the previous ones.",
+        s2Body:
+          "Each game includes maps and steps. Steps unlock as you complete the previous ones.",
         s3Title: "Join the Community",
-        s3Body: "Create posts, comment, reply, and see updates in real time."
+        s3Body: "Create posts, comment, reply, and see updates in real time.",
       },
       language: "Language",
       english: "English",
-      persian: "Persian"
+      persian: "Persian",
     },
     auth: {
       login: {
@@ -53,7 +56,7 @@ export const translations: Record<Lang, Record<string, any>> = {
         useOtp: "Sign in with OTP",
         continueWithGoogle: "Continue with Google",
         noAccount: "No account?",
-        createOne: "Create one"
+        createOne: "Create one",
       },
       register: {
         title: "Create your account",
@@ -64,25 +67,27 @@ export const translations: Record<Lang, Record<string, any>> = {
         createAccount: "Create Account",
         creating: "Creating…",
         haveAccount: "Already have an account?",
-        login: "Login"
+        login: "Login",
       },
       forgotPassword: {
         title: "Reset your password",
-        subtitle: "Enter your email or username and we’ll send a reset link if an account exists.",
+        subtitle:
+          "Enter your email or username and we’ll send a reset link if an account exists.",
         send: "Send Reset Link",
         sending: "Sending…",
         done: "If the account exists, a reset link has been sent to the email on file.",
         backToLogin: "Back to Login",
-        forgotUsername: "Forgot Username?"
+        forgotUsername: "Forgot Username?",
       },
       forgotUsername: {
         title: "Find your username",
-        subtitle: "Enter your email and we’ll send your username if an account exists.",
+        subtitle:
+          "Enter your email and we’ll send your username if an account exists.",
         send: "Send Username",
         sending: "Sending…",
         done: "If the account exists, your username has been sent to your email.",
         backToLogin: "Back to Login",
-        resetPassword: "Reset Password"
+        resetPassword: "Reset Password",
       },
       resetPassword: {
         title: "Set a new password",
@@ -94,12 +99,13 @@ export const translations: Record<Lang, Record<string, any>> = {
         reset: "Reset Password",
         saving: "Saving…",
         done: "Password updated. You can log in now.",
-        backToLogin: "Back to Login"
+        backToLogin: "Back to Login",
       },
       otp: {
         title: "Login with OTP",
         subtitle: "Enter your phone number to get a voice code.",
-        subtitleVerify: "Enter the code you received. First-time users can add email/username.",
+        subtitleVerify:
+          "Enter the code you received. First-time users can add email/username.",
         phoneLabel: "Phone number",
         codeLabel: "OTP code",
         emailOptional: "Email (optional for first login)",
@@ -108,8 +114,8 @@ export const translations: Record<Lang, Record<string, any>> = {
         requesting: "Requesting…",
         verifyCode: "Verify & Login",
         verifying: "Verifying…",
-        expiresIn: "Code expires in {{seconds}}s"
-      }
+        expiresIn: "Code expires in {{seconds}}s",
+      },
     },
     settings: {
       title: "Settings",
@@ -129,7 +135,7 @@ export const translations: Record<Lang, Record<string, any>> = {
       loginToSave: "Login to save settings to your profile.",
       wallet: "Wallet & Coins",
       saveSettings: "Save Settings",
-      saving: "Saving…"
+      saving: "Saving…",
     },
     wallet: {
       title: "Wallet",
@@ -148,19 +154,21 @@ export const translations: Record<Lang, Record<string, any>> = {
       nonConsumable: "Non-consumable",
       spending: "Spending…",
       transactions: "Transactions",
-      noTransactions: "No transactions yet."
+      noTransactions: "No transactions yet.",
     },
     hub: {
       categories: "Categories",
       playEarnXp: "Play and earn XP",
-      playEarnXpBody: "Login to save progress, earn XP, and appear on the leaderboard.",
+      playEarnXpBody:
+        "Login to save progress, earn XP, and appear on the leaderboard.",
       topPlayers: "Top Players",
       total: "Total",
       monthly: "Monthly",
       month: "Month",
       noPlayers: "No players yet.",
       noCategories: "No categories yet",
-      adminTipCategories: "If you're an admin: Profile - Admin Panel - Categories."
+      adminTipCategories:
+        "If you're an admin: Profile - Admin Panel - Categories.",
     },
     games: {
       chooseHub: "Choose a hub",
@@ -169,7 +177,7 @@ export const translations: Record<Lang, Record<string, any>> = {
       showingAll: "Showing games from all hubs.",
       showingIn: "Showing games in {{hub}}",
       noGames: "No games found",
-      adminTipGames: "If you're an admin: Profile → Admin Panel → Games."
+      adminTipGames: "If you're an admin: Profile → Admin Panel → Games.",
     },
     community: {
       title: "Community",
@@ -179,7 +187,7 @@ export const translations: Record<Lang, Record<string, any>> = {
       noCommunities: "No communities yet",
       noCommunitiesAdmin: "Create the first community above.",
       noCommunitiesUser: "Ask an admin to create a community.",
-      loginToFollow: "Login to follow communities."
+      loginToFollow: "Login to follow communities.",
     },
     profile: {
       title: "Profile",
@@ -192,8 +200,8 @@ export const translations: Record<Lang, Record<string, any>> = {
       messages: "Messages",
       adminPanel: "Admin Panel",
       logout: "Logout",
-      settingsSnapshot: "Settings Snapshot"
-    }
+      settingsSnapshot: "Settings Snapshot",
+    },
   },
   fa: {
     common: {
@@ -207,16 +215,16 @@ export const translations: Record<Lang, Record<string, any>> = {
       loadMore: "موارد بیشتر",
       follow: "دنبال کردن",
       following: "دنبال می‌کنید",
-      unfollow: "لغو دنبال"
+      unfollow: "لغو دنبال",
     },
     tabs: {
       hub: "هاب",
-      home: "خانه",
+      explore: "گشت‌وگذار",
       games: "بازی‌ها",
       community: "انجمن",
       settings: "تنظیمات",
       profile: "پروفایل",
-      notifications: "اعلان‌ها"
+      notifications: "اعلان‌ها",
     },
     intro: {
       subtitle: "پلتفرم بازی",
@@ -224,15 +232,17 @@ export const translations: Record<Lang, Record<string, any>> = {
       getStarted: "شروع",
       slides: {
         s1Title: "به نکسترا خوش آمدید",
-        s1Body: "در هاب دسته‌بندی انتخاب کنید، بازی‌ها را پیدا کنید و مرحله‌به‌مرحله بازی کنید.",
+        s1Body:
+          "در هاب دسته‌بندی انتخاب کنید، بازی‌ها را پیدا کنید و مرحله‌به‌مرحله بازی کنید.",
         s2Title: "پیشرفت با مراحل",
         s2Body: "هر بازی نقشه و مرحله دارد. مراحل با حل مرحله قبل باز می‌شوند.",
         s3Title: "به انجمن بپیوندید",
-        s3Body: "پست بسازید، کامنت بگذارید، پاسخ دهید و آپدیت‌ها را زنده ببینید."
+        s3Body:
+          "پست بسازید، کامنت بگذارید، پاسخ دهید و آپدیت‌ها را زنده ببینید.",
       },
       language: "زبان",
       english: "English",
-      persian: "فارسی"
+      persian: "فارسی",
     },
     auth: {
       login: {
@@ -247,7 +257,7 @@ export const translations: Record<Lang, Record<string, any>> = {
         useOtp: "ورود با کد تلفنی",
         continueWithGoogle: "ادامه با گوگل",
         noAccount: "حساب ندارید؟",
-        createOne: "ثبت‌نام"
+        createOne: "ثبت‌نام",
       },
       register: {
         title: "ایجاد حساب",
@@ -258,25 +268,27 @@ export const translations: Record<Lang, Record<string, any>> = {
         createAccount: "ایجاد حساب",
         creating: "در حال ایجاد…",
         haveAccount: "قبلاً حساب دارید؟",
-        login: "ورود"
+        login: "ورود",
       },
       forgotPassword: {
         title: "بازیابی رمز عبور",
-        subtitle: "ایمیل یا نام کاربری را وارد کنید تا در صورت وجود حساب، لینک بازیابی ارسال شود.",
+        subtitle:
+          "ایمیل یا نام کاربری را وارد کنید تا در صورت وجود حساب، لینک بازیابی ارسال شود.",
         send: "ارسال لینک",
         sending: "در حال ارسال…",
         done: "اگر حساب وجود داشته باشد، لینک بازیابی به ایمیل شما ارسال شد.",
         backToLogin: "بازگشت به ورود",
-        forgotUsername: "فراموشی نام کاربری؟"
+        forgotUsername: "فراموشی نام کاربری؟",
       },
       forgotUsername: {
         title: "یافتن نام کاربری",
-        subtitle: "ایمیل را وارد کنید تا در صورت وجود حساب، نام کاربری ارسال شود.",
+        subtitle:
+          "ایمیل را وارد کنید تا در صورت وجود حساب، نام کاربری ارسال شود.",
         send: "ارسال نام کاربری",
         sending: "در حال ارسال…",
         done: "اگر حساب وجود داشته باشد، نام کاربری به ایمیل شما ارسال شد.",
         backToLogin: "بازگشت به ورود",
-        resetPassword: "بازیابی رمز"
+        resetPassword: "بازیابی رمز",
       },
       resetPassword: {
         title: "تنظیم رمز جدید",
@@ -288,12 +300,13 @@ export const translations: Record<Lang, Record<string, any>> = {
         reset: "تغییر رمز",
         saving: "در حال ذخیره…",
         done: "رمز تغییر کرد. اکنون می‌توانید وارد شوید.",
-        backToLogin: "بازگشت به ورود"
+        backToLogin: "بازگشت به ورود",
       },
       otp: {
         title: "ورود با کد تلفنی",
         subtitle: "شماره تلفن را وارد کنید تا کد صوتی دریافت کنید.",
-        subtitleVerify: "کد دریافتی را وارد کنید. برای اولین ورود ایمیل/نام کاربری را اضافه کنید.",
+        subtitleVerify:
+          "کد دریافتی را وارد کنید. برای اولین ورود ایمیل/نام کاربری را اضافه کنید.",
         phoneLabel: "شماره تلفن",
         codeLabel: "کد OTP",
         emailOptional: "ایمیل (اختیاری)",
@@ -302,8 +315,8 @@ export const translations: Record<Lang, Record<string, any>> = {
         requesting: "در حال ارسال…",
         verifyCode: "تأیید و ورود",
         verifying: "در حال تأیید…",
-        expiresIn: "کد تا {{seconds}} ثانیه معتبر است"
-      }
+        expiresIn: "کد تا {{seconds}} ثانیه معتبر است",
+      },
     },
     settings: {
       title: "تنظیمات",
@@ -323,7 +336,7 @@ export const translations: Record<Lang, Record<string, any>> = {
       loginToSave: "برای ذخیره تنظیمات وارد شوید.",
       wallet: "کیف پول و سکه",
       saveSettings: "ذخیره تنظیمات",
-      saving: "در حال ذخیره…"
+      saving: "در حال ذخیره…",
     },
     wallet: {
       title: "کیف پول",
@@ -342,19 +355,20 @@ export const translations: Record<Lang, Record<string, any>> = {
       nonConsumable: "غیرمصرفی",
       spending: "در حال خرج…",
       transactions: "تراکنش‌ها",
-      noTransactions: "تراکنشی نیست."
+      noTransactions: "تراکنشی نیست.",
     },
     hub: {
       categories: "دسته‌بندی‌ها",
       playEarnXp: "با بازی XP بگیر",
-      playEarnXpBody: "وارد شوید تا پیشرفت ذخیره شود و در جدول بهترین‌ها دیده شوید.",
+      playEarnXpBody:
+        "وارد شوید تا پیشرفت ذخیره شود و در جدول بهترین‌ها دیده شوید.",
       topPlayers: "بهترین بازیکنان",
       total: "کل",
       monthly: "ماهانه",
       month: "ماه",
       noPlayers: "هنوز بازیکنی نیست.",
       noCategories: "هنوز دسته‌ای نیست",
-      adminTipCategories: "اگر ادمین هستید: پروفایل - پنل ادمین - دسته‌ها"
+      adminTipCategories: "اگر ادمین هستید: پروفایل - پنل ادمین - دسته‌ها",
     },
     games: {
       chooseHub: "انتخاب هاب",
@@ -363,7 +377,7 @@ export const translations: Record<Lang, Record<string, any>> = {
       showingAll: "نمایش بازی‌های همه هاب‌ها.",
       showingIn: "نمایش بازی‌های {{hub}}",
       noGames: "بازی‌ای پیدا نشد",
-      adminTipGames: "اگر ادمین هستید: پروفایل → پنل ادمین → بازی‌ها"
+      adminTipGames: "اگر ادمین هستید: پروفایل → پنل ادمین → بازی‌ها",
     },
     community: {
       title: "انجمن",
@@ -373,7 +387,7 @@ export const translations: Record<Lang, Record<string, any>> = {
       noCommunities: "هنوز انجمنی نیست",
       noCommunitiesAdmin: "اولین انجمن را بسازید.",
       noCommunitiesUser: "از ادمین بخواهید انجمن بسازد.",
-      loginToFollow: "برای دنبال کردن وارد شوید."
+      loginToFollow: "برای دنبال کردن وارد شوید.",
     },
     profile: {
       title: "پروفایل",
@@ -386,9 +400,9 @@ export const translations: Record<Lang, Record<string, any>> = {
       messages: "پیام‌ها",
       adminPanel: "پنل ادمین",
       logout: "خروج",
-      settingsSnapshot: "خلاصه تنظیمات"
-    }
-  }
+      settingsSnapshot: "خلاصه تنظیمات",
+    },
+  },
 };
 
 function getPath(obj: any, path: string): unknown {
@@ -401,8 +415,14 @@ function getPath(obj: any, path: string): unknown {
   return cur;
 }
 
-export function t(lang: Lang, key: string, params?: Record<string, string | number>) {
-  const raw = (getPath(translations[lang], key) ?? getPath(translations.en, key) ?? key) as unknown;
+export function t(
+  lang: Lang,
+  key: string,
+  params?: Record<string, string | number>,
+) {
+  const raw = (getPath(translations[lang], key) ??
+    getPath(translations.en, key) ??
+    key) as unknown;
   const str = typeof raw === "string" ? raw : key;
   if (!params) return str;
   return str.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_m, name) => {

@@ -2,6 +2,10 @@ export type IntroStackParamList = {
   Intro: undefined;
 };
 
+export type NotificationsStackParamList = {
+  Notifications: undefined;
+};
+
 export type AuthStackParamList = {
   Login: undefined;
   Register: undefined;
@@ -48,10 +52,9 @@ export type ProfileStackParamList = {
 };
 
 export type AppTabsParamList = {
-  HubTab: undefined;
-  GamesTab: undefined;
+  ExploreTab: undefined;
   CommunityTab: undefined;
-  SettingsTab: undefined;
-  ProfileTab: undefined;
+  AddTab: undefined;
+  GamesTab: undefined;
   NotificationsTab: undefined;
 };
