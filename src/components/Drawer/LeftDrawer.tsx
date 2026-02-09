@@ -1,4 +1,4 @@
-import { ProfileNavigator } from "@/src/navigation/SubRootNavigation/ProfileNavigator";
+import { ProfileNavigator } from "@/src/navigation/SubRootNavigation/OtherNavigator/ProfileNavigator";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import React from "react";
 

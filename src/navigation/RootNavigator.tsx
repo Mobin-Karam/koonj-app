@@ -17,8 +17,8 @@ import { darkPalette, lightPalette } from "../ui/palette";
 
 import { HeaderButtonsProvider } from "react-navigation-header-buttons/HeaderButtonsProvider";
 import { AppTabs } from "./AppTabs";
-import { AuthNavigator } from "./SubRootNavigation/AuthNavigator";
-import { IntroNavigator } from "./SubRootNavigation/IntroNavigator";
+import { AuthNavigator } from "./SubRootNavigation/OtherNavigator/AuthNavigator";
+import { IntroNavigator } from "./SubRootNavigation/OtherNavigator/IntroNavigator";
 
 const stackType = "native";
 

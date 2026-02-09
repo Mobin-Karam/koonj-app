@@ -3,12 +3,11 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import React from "react";
 
 import { useI18n } from "../context/LanguageContext";
-import { NotificationsScreen } from "../screens/NotificationsScreen";
-import { CommunityNavigator } from "./SubRootNavigation/CommunityNavigator";
-import { GamesNavigator } from "./SubRootNavigation/GamesNavigator";
-import { HubNavigator } from "./SubRootNavigation/HubNavigator";
+import { GamesNavigator } from "./SubRootNavigation/TabNavigators/GamesNavigator";
+import { HubNavigator } from "./SubRootNavigation/TabNavigators/ExploreNavigator";
+import NotificationsNavigator from "./SubRootNavigation/TabNavigators/NotificationsNavigator";
+import { CommunityNavigator } from "./SubRootNavigation/TabNavigators/CommunityNavigator";
 import type { AppTabsParamList } from "./types";
-import NotificationsNavigator from "./SubRootNavigation/NotificationsNavigator";
 
 const Tab = createBottomTabNavigator<AppTabsParamList>();
 
@@ -33,7 +32,6 @@ export function AppTabs() {
                       : "ellipse-outline";
           return <Ionicons name={name as any} size={size} color={color} />;
         },
-        
       })}
     >
       <Tab.Screen
