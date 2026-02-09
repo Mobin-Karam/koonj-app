@@ -1,14 +1,11 @@
 import { io, Socket } from "socket.io-client";
 
 import { env } from "../config/env";
-import { createMockSocket } from "../mocks/socketBus";
 
 let socket: Socket | null = null;
 let lastToken: string | null = null;
-const mockSocket = createMockSocket("notifications");
 
 export function getNotificationsSocket() {
-  if (env.useMocks) return mockSocket as unknown as Socket;
   if (socket) return socket;
 
   socket = io(`${env.socketBaseUrl}/notifications`, {
@@ -22,7 +19,6 @@ export function getNotificationsSocket() {
 
 export function connectNotificationsSocket(token: string) {
   const s = getNotificationsSocket();
-  if (env.useMocks) return s;
 
   if (lastToken !== token) {
     lastToken = token;
@@ -35,9 +31,9 @@ export function connectNotificationsSocket(token: string) {
 }
 
 export function disconnectNotificationsSocket() {
-  if (env.useMocks) return;
   if (!socket) return;
   socket.disconnect();
   socket = null;
   lastToken = null;
 }
+
