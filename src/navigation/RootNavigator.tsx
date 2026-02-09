@@ -1,12 +1,12 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import {
   createNavigationContainerRef,
   DarkTheme,
   DefaultTheme,
   NavigationContainer,
 } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import * as Linking from "expo-linking";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { LoadingView } from "../components/LoadingView";
 import { useAuth } from "../context/AuthContext";
@@ -15,11 +15,10 @@ import { useI18n } from "../context/LanguageContext";
 import { useThemeMode } from "../context/ThemeContext";
 import { darkPalette, lightPalette } from "../ui/palette";
 
-import { AppTabs } from "./AppTabs";
-import { AuthNavigator } from "./AuthNavigator";
-import { IntroNavigator } from "./IntroNavigator";
 import { HeaderButtonsProvider } from "react-navigation-header-buttons/HeaderButtonsProvider";
-import { LeftDrawer } from "../components/Drawer/LeftDrawer";
+import { AppTabs } from "./AppTabs";
+import { AuthNavigator } from "./SubRootNavigation/AuthNavigator";
+import { IntroNavigator } from "./SubRootNavigation/IntroNavigator";
 
 const stackType = "native";
 
@@ -108,7 +107,7 @@ export function RootNavigator() {
       // React Navigation typing is strict; expo-linking config is valid at runtime.
       linking={linking as any}
       theme={navTheme as any}
-      >
+    >
       <HeaderButtonsProvider stackType={stackType}>
         <Stack.Navigator
           initialRouteName={targetFlow}

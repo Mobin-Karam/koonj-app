@@ -1,10 +1,7 @@
-import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import AntDesign from "@expo/vector-icons/AntDesign";
+import React from "react";
 
-import type { HubStackParamList } from "./types";
-import { HubScreen } from "../screens/HubScreen";
-import { useI18n } from "../context/LanguageContext";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import {
   Divider,
   HeaderButton,
@@ -13,13 +10,11 @@ import {
   HiddenItem,
   HiddenItemProps,
   Item,
-  ItemProps,
-  OverflowMenu,
+  OverflowMenu
 } from "react-navigation-header-buttons";
-import { Ionicons, MaterialIcons } from "@expo/vector-icons";
-import { ProfileNavigator } from "./ProfileNavigator";
-import { ProfileScreen } from "../screens/ProfileScreen";
-import { LeftDrawer } from "../components/Drawer/LeftDrawer";
+import { useI18n } from "../../context/LanguageContext";
+import { HubScreen } from "../../screens/HubScreen";
+import type { HubStackParamList } from "../types";
 
 const Stack = createNativeStackNavigator<HubStackParamList>();
 

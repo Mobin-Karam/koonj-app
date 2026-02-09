@@ -40,7 +40,7 @@ function getDataId(data: unknown, key: string): string | null {
 export function NotificationsScreen({ navigation }: Props) {
   const auth = useAuth();
   const notif = useNotifications();
-
+  
   const items = useMemo(() => notif.items, [notif.items]);
 
   if (!auth.isAuthenticated) {

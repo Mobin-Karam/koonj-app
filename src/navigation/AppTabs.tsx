@@ -1,15 +1,14 @@
-import React from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import React from "react";
 
-import { CommunityNavigator } from "./CommunityNavigator";
-import { GamesNavigator } from "./GamesNavigator";
-import { HubNavigator } from "./HubNavigator";
-import { NotificationsScreen } from "../screens/NotificationsScreen";
-import { ProfileNavigator } from "./ProfileNavigator";
-import { SettingsNavigator } from "./SettingsNavigator";
-import type { AppTabsParamList } from "./types";
 import { useI18n } from "../context/LanguageContext";
+import { NotificationsScreen } from "../screens/NotificationsScreen";
+import { CommunityNavigator } from "./SubRootNavigation/CommunityNavigator";
+import { GamesNavigator } from "./SubRootNavigation/GamesNavigator";
+import { HubNavigator } from "./SubRootNavigation/HubNavigator";
+import type { AppTabsParamList } from "./types";
+import NotificationsNavigator from "./SubRootNavigation/NotificationsNavigator";
 
 const Tab = createBottomTabNavigator<AppTabsParamList>();
 
@@ -21,32 +20,26 @@ export function AppTabs() {
         headerShown: false,
         tabBarIcon: ({ color, size }) => {
           const name =
-            route.name === "HubTab"
+            route.name === "ExploreTab"
               ? "home-outline"
-              : route.name === "GamesTab"
-                ? "game-controller-outline"
-                : route.name === "CommunityTab"
-                  ? "chatbubbles-outline"
-                  : route.name === "SettingsTab"
-                    ? "settings-outline"
+              : route.name === "CommunityTab"
+                ? "chatbubbles-outline"
+                : route.name === "AddTab"
+                  ? "add-outline"
+                  : route.name === "GamesTab"
+                    ? "game-controller-outline"
                     : route.name === "NotificationsTab"
                       ? "notifications-outline"
-                      : route.name === "ProfileTab"
-                        ? "person-circle-outline"
-                        : "ellipse-outline";
+                      : "ellipse-outline";
           return <Ionicons name={name as any} size={size} color={color} />;
         },
+        
       })}
     >
       <Tab.Screen
-        name="HubTab"
+        name="ExploreTab"
         component={HubNavigator}
         options={{ title: i18n.t("tabs.home") ?? i18n.t("tabs.hub") }}
-      />
-      <Tab.Screen
-        name="GamesTab"
-        component={GamesNavigator}
-        options={{ title: i18n.t("tabs.games") }}
       />
       <Tab.Screen
         name="CommunityTab"
@@ -54,8 +47,18 @@ export function AppTabs() {
         options={{ title: i18n.t("tabs.community") }}
       />
       <Tab.Screen
+        name="AddTab"
+        component={CommunityNavigator}
+        options={{ title: i18n.t("tabs.add") }}
+      />
+      <Tab.Screen
+        name="GamesTab"
+        component={GamesNavigator}
+        options={{ title: i18n.t("tabs.games") }}
+      />
+      <Tab.Screen
         name="NotificationsTab"
-        component={NotificationsScreen}
+        component={NotificationsNavigator}
         options={{ title: i18n.t("profile.notifications") }}
       />
     </Tab.Navigator>

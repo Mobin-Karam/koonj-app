@@ -1,8 +1,8 @@
-import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import React from "react";
 
-import type { IntroStackParamList } from "./types";
-import { IntroScreen } from "../screens/IntroScreen";
+import { IntroScreen } from "../../screens/IntroScreen";
+import type { IntroStackParamList } from "../types";
 
 const Stack = createNativeStackNavigator<IntroStackParamList>();
 
@@ -13,4 +13,3 @@ export function IntroNavigator() {
     </Stack.Navigator>
   );
 }
-
