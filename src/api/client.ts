@@ -1,7 +1,6 @@
 import axios, { AxiosError } from "axios";
 
 import { env } from "../config/env";
-import { setupMockApi } from "../mocks";
 import type { ApiErrorResponse } from "../types/api";
 
 export type ApiError = {
@@ -17,11 +16,6 @@ export const api = axios.create({
     "Content-Type": "application/json"
   }
 });
-
-if (env.useMocks) {
-  setupMockApi(api);
-  api.defaults.headers.common["X-Mock-Enabled"] = "true";
-}
 
 export function setAuthToken(token: string | null) {
   if (token) {
