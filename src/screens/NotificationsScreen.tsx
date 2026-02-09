@@ -1,7 +1,7 @@
+import { Ionicons } from "@expo/vector-icons";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useMemo } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
 
 import { Button } from "../components/Button";
 import { Screen } from "../components/Screen";
@@ -58,7 +58,9 @@ export function NotificationsScreen({ navigation }: Props) {
         <View style={styles.headerLeft}>
           <Text style={[styles.title, rtlTextStyle()]}>Notifications</Text>
           <Text style={[styles.meta, rtlTextStyle()]}>
-            {notif.unreadCount ? `${notif.unreadCount} unread` : "All caught up"}
+            {notif.unreadCount
+              ? `${notif.unreadCount} unread`
+              : "All caught up"}
           </Text>
         </View>
 
@@ -91,7 +93,7 @@ export function NotificationsScreen({ navigation }: Props) {
               if (postId) {
                 (navigation.getParent() as any)?.navigate("CommunityTab", {
                   screen: "PostDetails",
-                  params: { postId }
+                  params: { postId },
                 });
                 return;
               }
@@ -99,7 +101,7 @@ export function NotificationsScreen({ navigation }: Props) {
               if (gameId) {
                 (navigation.getParent() as any)?.navigate("GamesTab", {
                   screen: "GameDetails",
-                  params: { gameId }
+                  params: { gameId },
                 });
                 return;
               }
@@ -113,7 +115,10 @@ export function NotificationsScreen({ navigation }: Props) {
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyTitle}>No notifications yet</Text>
-            <Text style={styles.emptyBody}>You’ll see hub/game updates, community activity, and messages here.</Text>
+            <Text style={styles.emptyBody}>
+              You’ll see hub/game updates, community activity, and messages
+              here.
+            </Text>
           </View>
         }
       />
@@ -121,7 +126,13 @@ export function NotificationsScreen({ navigation }: Props) {
   );
 }
 
-function NotificationRow({ item, onPress }: { item: Notification; onPress: () => void | Promise<void> }) {
+function NotificationRow({
+  item,
+  onPress,
+}: {
+  item: Notification;
+  onPress: () => void | Promise<void>;
+}) {
   const unread = !item.readAt;
   const when = formatWhen(item.createdAt);
   const icon = iconForType(item.type ?? "");
@@ -129,11 +140,21 @@ function NotificationRow({ item, onPress }: { item: Notification; onPress: () =>
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => [styles.row, unread ? styles.rowUnread : null, pressed ? styles.pressed : null]}
+      style={({ pressed }) => [
+        styles.row,
+        unread ? styles.rowUnread : null,
+        pressed ? styles.pressed : null,
+      ]}
     >
       <View style={[styles.rowTop, rtlRowStyle()]}>
-        <View style={[styles.iconBadge, unread ? styles.iconBadgeUnread : null]}>
-          <Ionicons name={icon as any} size={16} color={unread ? "#0B5FFF" : "#475569"} />
+        <View
+          style={[styles.iconBadge, unread ? styles.iconBadgeUnread : null]}
+        >
+          <Ionicons
+            name={icon as any}
+            size={16}
+            color={unread ? "#0B5FFF" : "#475569"}
+          />
         </View>
         <View style={styles.rowMain}>
           <View style={[styles.titleRow, rtlRowStyle()]}>
@@ -156,7 +177,12 @@ function NotificationRow({ item, onPress }: { item: Notification; onPress: () =>
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: 12 },
+  header: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+    justifyContent: "space-between",
+    gap: 12,
+  },
   headerLeft: { flex: 1, gap: 6 },
   title: { fontSize: 20, fontWeight: "900", color: "#0F172A" },
   meta: { color: "#64748B", fontWeight: "800" },
@@ -170,7 +196,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 14,
     backgroundColor: "white",
-    gap: 10
+    gap: 10,
   },
   rowUnread: { borderColor: "#BFDBFE", backgroundColor: "#EFF6FF" },
   pressed: { opacity: 0.95 },
@@ -184,7 +210,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: "#F1F5F9",
     borderWidth: 1,
-    borderColor: "#E2E8F0"
+    borderColor: "#E2E8F0",
   },
   iconBadgeUnread: { backgroundColor: "#DBEAFE", borderColor: "#BFDBFE" },
   rowMain: { flex: 1, gap: 6 },
@@ -196,6 +222,5 @@ const styles = StyleSheet.create({
 
   empty: { padding: 16, gap: 8 },
   emptyTitle: { fontWeight: "900", color: "#0F172A" },
-  emptyBody: { color: "#475569", fontWeight: "700" }
+  emptyBody: { color: "#475569", fontWeight: "700" },
 });
-
