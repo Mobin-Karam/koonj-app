@@ -18,3 +18,11 @@ A calm, simple Expo app for games, community, and XP. If you just want to see wh
 - No test suite yet - manual checks through the in-app flows are best for now.
 
 Relax, hack, and have fun. If something feels off, open an issue or drop a note after a quick brew.
+
+## Project Docs
+- [Security Policy](.github/SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Support](.github/SUPPORT.md)
+- [Changelog](CHANGELOG.md)
+- [License](LICENSE.md)
